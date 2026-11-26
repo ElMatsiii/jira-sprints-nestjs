@@ -26,6 +26,7 @@ describe('SprintMapper', () => {
     expect(proto.endDate).toBe(BigInt(entity.endDate.getTime()));
     expect(proto.totalStoryPoints).toBe(45);
     expect(proto.completedStoryPoints).toBe(30);
+    expect(proto.capacityStoryPoints).toBe(entity.capacityStoryPoints || 0);
   });
 
   it('should handle optional / null date fields gracefully', () => {

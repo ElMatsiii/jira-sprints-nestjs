@@ -17,6 +17,7 @@ describe('SprintsController', () => {
     endDate: 2000,
     totalStoryPoints: 10,
     completedStoryPoints: 0,
+    capacityStoryPoints: 0,
     version: 1,
     createdAt: new Date(),
     updatedAt: new Date(),

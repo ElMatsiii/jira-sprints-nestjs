@@ -57,6 +57,9 @@ export class SprintEntity {
   @Column({ name: 'completed_story_points', type: 'int', default: 0 })
   completedStoryPoints: number = 0;
 
+  @Column({ name: 'capacity_story_points', type: 'int', default: 0 })
+  capacityStoryPoints: number = 0;
+
   @VersionColumn({ default: 1 })
   version: number = 1;
 

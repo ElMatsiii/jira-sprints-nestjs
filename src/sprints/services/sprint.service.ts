@@ -85,6 +85,8 @@ export class SprintService {
     entity.status = SprintStatusEnum.PLANNED;
     entity.totalStoryPoints = 0;
     entity.completedStoryPoints = 0;
+    const capacity = Number(data?.capacityStoryPoints ?? data?.capacity_story_points ?? 0);
+    entity.capacityStoryPoints = Number.isFinite(capacity) && capacity > 0 ? Math.floor(capacity) : 0;
     entity.createdAt = new Date(now);
     entity.updatedAt = new Date(now);
 

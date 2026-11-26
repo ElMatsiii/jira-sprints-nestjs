@@ -52,6 +52,21 @@ describe('SprintsService', () => {
       expect(result.status).toBe(SprintStatusEnum.PLANNED);
     });
 
+    it('should record capacityStoryPoints when creating a sprint', async () => {
+      const now = Date.now();
+      const input = {
+        projectId: '11111111-1111-1111-1111-111111111111',
+        name: 'Sprint with Capacity',
+        goal: 'Deliver 35 SP',
+        startDate: new Date(now),
+        endDate: new Date(now + 86400000 * 14),
+        capacityStoryPoints: 35,
+      };
+
+      const result = await service.createSprint(input);
+      expect(result.capacityStoryPoints).toBe(35);
+    });
+
     it('should throw INVALID_ARGUMENT if startDate is after endDate', async () => {
       const input = {
         projectId: 'proj-1',

@@ -55,6 +55,8 @@ export class SprintMapper {
       total_story_points: entity.totalStoryPoints || 0,
       completedStoryPoints: entity.completedStoryPoints || 0,
       completed_story_points: entity.completedStoryPoints || 0,
+      capacityStoryPoints: entity.capacityStoryPoints || 0,
+      capacity_story_points: entity.capacityStoryPoints || 0,
       createdAt: BigInt(createdTs),
       created_at: BigInt(createdTs),
       updatedAt: BigInt(updatedTs),
@@ -87,6 +89,7 @@ export class SprintMapper {
 
     entity.totalStoryPoints = Number(proto.totalStoryPoints ?? proto.total_story_points ?? 0);
     entity.completedStoryPoints = Number(proto.completedStoryPoints ?? proto.completed_story_points ?? 0);
+    entity.capacityStoryPoints = Number(proto.capacityStoryPoints ?? proto.capacity_story_points ?? 0);
     return entity;
   }
 }
